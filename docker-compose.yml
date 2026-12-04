@@ -1,0 +1,77 @@
+services:
+  central-db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_DB: rhds_central
+    ports:
+      - "5432:5432"
+    volumes:
+      - central_pg_data:/var/lib/postgresql/data
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  central-api:
+    build: ./backend
+    environment:
+      NODE_ROLE: central
+      HOSPITAL_CODE: REGIONAL-CENTRAL
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@central-db:5432/rhds_central
+      SECRET_KEY: ${SECRET_KEY:-change-this-in-production-32-chars}
+      CORS_ORIGINS: http://localhost:3000,http://127.0.0.1:3000
+    ports:
+      - "8000:8000"
+    depends_on:
+      central-db:
+        condition: service_healthy
+
+  hospital-a-db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_DB: rhds_hospital_laquintinie
+    ports:
+      - "5433:5432"
+    volumes:
+      - hosp_a_pg_data:/var/lib/postgresql/data
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  hospital-a-api:
+    build: ./backend
+    environment:
+      NODE_ROLE: hospital
+      HOSPITAL_CODE: HOSP-LAQUINTINIE
+      SYNC_CENTRAL_URL: http://central-api:8000/api/v1
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@hospital-a-db:5432/rhds_hospital_laquintinie
+      SECRET_KEY: ${SECRET_KEY:-change-this-in-production-32-chars}
+      CORS_ORIGINS: http://localhost:3000,http://127.0.0.1:3000
+    ports:
+      - "8001:8000"
+    depends_on:
+      hospital-a-db:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:8000/api/v1
+    ports:
+      - "3000:3000"
+    depends_on:
+      - central-api
+
+volumes:
+  central_pg_data:
+  hosp_a_pg_data:

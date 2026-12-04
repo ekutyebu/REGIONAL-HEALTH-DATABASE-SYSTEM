@@ -1,0 +1,10 @@
+{
+  "name": "Regional Health Database System (RHDS)",
+  "short_name": "RHDS Littoral",
+  "description": "Distributed & Offline-Capable Healthcare Information System for the Littoral Region of Cameroon.",
+  "start_url": "/dashboard",
+  "display": "standalone",
+  "background_color": "#F7FAFC",
+  "theme_color": "#2563EB",
+  "icons": []
+}
