@@ -10,6 +10,14 @@ REGIONAL-HEALTH-DATABASE-SYSTEM/
 │   └── workflows/
 │       └── ci.yml                  # GitHub Actions CI (lint, unit/integration tests, build, E2E)
 ├── backend/                        # Python FastAPI backend (Central & Local Hospital nodes)
+│   ├── app/
+│   │   ├── api/                    # FastAPI routers (auth.py, ...)
+│   │   ├── core/                   # Config, DB session, JWT/bcrypt security, RBAC dependencies
+│   │   ├── models/                 # SQLAlchemy ORM models (core, patient, clinical, sync_audit)
+│   │   ├── schemas/                # Pydantic v2 request/response schemas
+│   │   ├── services/               # Seeding & business logic services
+│   │   └── main.py                 # FastAPI entrypoint, CORS, security headers, lifespan
+│   ├── tests/                      # pytest unit, integration, and security tests
 │   ├── pyproject.toml              # Ruff & pytest configuration
 │   └── requirements.txt            # Python dependencies
 ├── frontend/                       # Next.js (App Router) + Tailwind CSS + PWA frontend
