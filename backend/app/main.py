@@ -5,10 +5,13 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import Response
 
 import app.models  # noqa: F401
+from app.api.analytics import router as analytics_router
+from app.api.audit import router as audit_router
 from app.api.auth import router as auth_router
 from app.api.clinical import router as clinical_router
 from app.api.hospitals import router as hospitals_router
 from app.api.patients import router as patients_router
+from app.api.sync import router as sync_router
 from app.core.config import settings
 from app.core.database import Base, SessionLocal, engine
 from app.services.seed_service import seed_initial_data
@@ -64,3 +67,6 @@ app.include_router(auth_router, prefix=settings.API_V1_PREFIX)
 app.include_router(hospitals_router, prefix=settings.API_V1_PREFIX)
 app.include_router(patients_router, prefix=settings.API_V1_PREFIX)
 app.include_router(clinical_router, prefix=settings.API_V1_PREFIX)
+app.include_router(sync_router, prefix=settings.API_V1_PREFIX)
+app.include_router(analytics_router, prefix=settings.API_V1_PREFIX)
+app.include_router(audit_router, prefix=settings.API_V1_PREFIX)

@@ -11,7 +11,7 @@ REGIONAL-HEALTH-DATABASE-SYSTEM/
 │       └── ci.yml                  # GitHub Actions CI (lint, unit/integration tests, build, E2E)
 ├── backend/                        # Python FastAPI backend (Central & Local Hospital nodes)
 │   ├── app/
-│   │   ├── api/                    # FastAPI routers (auth.py, hospitals.py, patients.py, clinical.py)
+│   │   ├── api/                    # FastAPI routers (auth.py, hospitals.py, patients.py, clinical.py, sync.py, analytics.py, audit.py)
 │   │   ├── core/                   # Config, DB session, JWT/bcrypt security, RBAC dependencies
 │   │   ├── models/                 # SQLAlchemy ORM models (core, patient, clinical, sync_audit)
 │   │   ├── schemas/                # Pydantic v2 request/response schemas (auth.py, clinical.py)
@@ -22,11 +22,13 @@ REGIONAL-HEALTH-DATABASE-SYSTEM/
 │   └── requirements.txt            # Python dependencies
 ├── frontend/                       # Next.js (App Router) + Tailwind CSS + PWA frontend
 ├── database/                       # PostgreSQL DDL schema, seeds, and backup/restore scripts
+│   ├── backup_restore.ps1          # Windows PowerShell pg_dump / psql backup & restore helper
 │   ├── schema.sql                  # Full 25-table PostgreSQL schema + RHD-PAT-XXXXXX trigger
 │   └── seeds/
 │       └── seed_data.sql           # Roles, permissions, Littoral hospitals, ICD-10, medications
 ├── docs/                           # Architecture, database, API, backup, and testing documentation
 │   ├── ARCHITECTURE.md             # Distributed system & synchronization architecture
+│   ├── BACKUP_RECOVERY.md          # PostgreSQL backup and recovery procedures
 │   └── DATABASE.md                 # 25-table PostgreSQL schema documentation
 ├── .env.example                    # Environment variable template
 ├── .gitignore                      # Git ignore rules (Node/Next.js, Python, Playwright, secrets)
