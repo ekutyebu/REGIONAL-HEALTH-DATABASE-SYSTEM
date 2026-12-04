@@ -10,10 +10,16 @@ REGIONAL-HEALTH-DATABASE-SYSTEM/
 │   └── workflows/
 │       └── ci.yml                  # GitHub Actions CI (lint, unit/integration tests, build, E2E)
 ├── backend/                        # Python FastAPI backend (Central & Local Hospital nodes)
+│   ├── pyproject.toml              # Ruff & pytest configuration
+│   └── requirements.txt            # Python dependencies
 ├── frontend/                       # Next.js (App Router) + Tailwind CSS + PWA frontend
 ├── database/                       # PostgreSQL DDL schema, seeds, and backup/restore scripts
+│   ├── schema.sql                  # Full 25-table PostgreSQL schema + RHD-PAT-XXXXXX trigger
+│   └── seeds/
+│       └── seed_data.sql           # Roles, permissions, Littoral hospitals, ICD-10, medications
 ├── docs/                           # Architecture, database, API, backup, and testing documentation
-│   └── ARCHITECTURE.md             # Distributed system & synchronization architecture
+│   ├── ARCHITECTURE.md             # Distributed system & synchronization architecture
+│   └── DATABASE.md                 # 25-table PostgreSQL schema documentation
 ├── .env.example                    # Environment variable template
 ├── .gitignore                      # Git ignore rules (Node/Next.js, Python, Playwright, secrets)
 ├── LICENSE                         # Repository license
