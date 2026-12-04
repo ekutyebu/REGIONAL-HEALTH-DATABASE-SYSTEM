@@ -6,6 +6,9 @@ from fastapi.responses import Response
 
 import app.models  # noqa: F401
 from app.api.auth import router as auth_router
+from app.api.clinical import router as clinical_router
+from app.api.hospitals import router as hospitals_router
+from app.api.patients import router as patients_router
 from app.core.config import settings
 from app.core.database import Base, SessionLocal, engine
 from app.services.seed_service import seed_initial_data
@@ -58,3 +61,6 @@ def health_check():
 
 
 app.include_router(auth_router, prefix=settings.API_V1_PREFIX)
+app.include_router(hospitals_router, prefix=settings.API_V1_PREFIX)
+app.include_router(patients_router, prefix=settings.API_V1_PREFIX)
+app.include_router(clinical_router, prefix=settings.API_V1_PREFIX)
